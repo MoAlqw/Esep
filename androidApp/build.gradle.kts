@@ -20,7 +20,7 @@ dependencies {
 }
 
 android {
-    namespace = "com.example.esep"
+    namespace = "io.github.moalqw.esep"
     compileSdk {
         version = release(libs.versions.android.compileSdk.get().toInt()) {
             minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
@@ -28,7 +28,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.esep"
+        applicationId = "io.github.moalqw.esep"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
