@@ -19,7 +19,7 @@ kotlin {
     }
     jvm()
     android {
-        namespace = "com.example.esep.shared"
+        namespace = "io.github.moalqw.esep.shared"
         compileSdk {
             version = release(libs.versions.android.compileSdk.get().toInt()) {
                 minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
