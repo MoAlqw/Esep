@@ -22,12 +22,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import esep.shared.generated.resources.Res
+import esep.shared.generated.resources.ic_cat_briefcase
 import esep.shared.generated.resources.ic_cat_coffee
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
-
-private val colorIconCoffee = Color(0xFFC2410C)
-private val backgroundIconColorCoffe = Color(0xFFFFEDD5)
 
 private val colorGreen = Color(0xFF15803D)
 private val colorBlack = Color(0xFF12151C)
@@ -40,6 +38,8 @@ fun TransactionRow(
     amount: String,
     isExpense: Boolean,
     drawableIcon: DrawableResource,
+    colorIcon: Color,
+    backgroundIconColor: Color,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -51,7 +51,7 @@ fun TransactionRow(
             modifier = Modifier
                 .size(40.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(color = backgroundIconColorCoffe),
+                .background(color = backgroundIconColor),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -59,7 +59,7 @@ fun TransactionRow(
                     .size(20.dp),
                 painter = painterResource(drawableIcon),
                 contentDescription = null,
-                tint = colorIconCoffee
+                tint = colorIcon
             )
         }
         Column(
@@ -100,24 +100,28 @@ fun TransactionRow(
 
 @Preview
 @Composable
-private fun ShowTransactionRowProfit() {
+private fun ShowTransactionRowExpense() {
     TransactionRow(
         category = "Coffee",
         title = "Latte",
         amount = "\u22121 650 ₸",
         isExpense = true,
-        drawableIcon = Res.drawable.ic_cat_coffee
+        drawableIcon = Res.drawable.ic_cat_coffee,
+        colorIcon = Color(0xFFC2410C),
+        backgroundIconColor = Color(0xFFFFEDD5)
     )
 }
 
 @Preview
 @Composable
-private fun ShowTransactionRowExpense() {
+private fun ShowTransactionRowProfit() {
     TransactionRow(
         category = "Profit",
         title = "Salary",
         amount = "+450 000 ₸",
         isExpense = false,
-        drawableIcon = Res.drawable.ic_cat_coffee
+        drawableIcon = Res.drawable.ic_cat_briefcase,
+        colorIcon = Color(0xFF15803D),
+        backgroundIconColor = Color(0xFFDCFCE7)
     )
 }
